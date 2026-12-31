@@ -9,7 +9,7 @@ type ReviewWithNames = Review & { profiles: { display_name: string }; artisans: 
 export default async function AdminPage() {
   // El layout ya validó el rol; usamos service client para ver todo.
   const service = createServiceSupabase();
-  const [{ data: requests }, { data: reviews }] = await Promise.all([
+  const [{ data: requests, error: requestsError }, { data: reviews, error: reviewsError }] = await Promise.all([
     service.from("verification_requests")
       .select("*, artisans(shop_name, slug)").eq("status", "pendiente")
       .order("created_at").returns<RequestWithArtisan[]>(),
@@ -17,6 +17,9 @@ export default async function AdminPage() {
       .select("*, profiles(display_name), artisans(shop_name)")
       .order("created_at", { ascending: false }).limit(50).returns<ReviewWithNames[]>(),
   ]);
+  // Sin esto, una llave mala se ve igual que no tener solicitudes.
+  const error = requestsError ?? reviewsError;
+  if (error) throw new Error(`No se pudo leer la base: ${error.message}`);
 
   const requestsWithUrls = await Promise.all(
     (requests ?? []).map(async (r) => ({

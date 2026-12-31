@@ -112,8 +112,8 @@ Se configuran por ambiente: **Production** apunta a Supabase PROD y **Preview** 
 | Variable | Production | Preview |
 |----------|------------|---------|
 | `NEXT_PUBLIC_SUPABASE_URL` | URL de PROD | URL de DEV |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | anon key de PROD | anon key de DEV |
-| `SUPABASE_SERVICE_ROLE_KEY` | service role de PROD | service role de DEV |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | publishable key de PROD (`sb_publishable_…`) | publishable key de DEV |
+| `SUPABASE_SERVICE_ROLE_KEY` | secret key de PROD (`sb_secret_…`) | secret key de DEV |
 | `NEXT_PUBLIC_SITE_URL` | `https://tudominio.cl` | `https://dev.tudominio.cl` |
 | `ADMIN_EMAIL` | correo del admin | correo de pruebas |
 | `RESEND_API_KEY` | API key (opcional) | vacío u otra key |
