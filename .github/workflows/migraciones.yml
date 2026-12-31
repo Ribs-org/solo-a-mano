@@ -26,6 +26,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          # Fija: con `latest`, un cambio de la CLI rompió este flujo sin que nadie tocara nada.
+          version: 3.8.0
       - run: supabase link --project-ref "${{ vars.SUPABASE_PROJECT_REF }}"
-      - run: supabase db push --yes
+      # Sin --remote, la CLI 3 apunta a la base local.
+      - run: supabase db push --remote --yes
