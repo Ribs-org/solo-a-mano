@@ -82,7 +82,7 @@ Para aplicarlo a mano a un proyecto:
 ```bash
 npx supabase login
 npx supabase link --project-ref <REF>
-npx supabase db push
+npx supabase db push --remote
 ```
 
 ### Marcar cuenta como admin
